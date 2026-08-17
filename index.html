@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>贵州禹里浪信息咨询有限公司</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+      "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+    background: linear-gradient(180deg, #f0f7ff 0%, #e0efff 30%, #d0e6ff 60%, #c2dcff 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* 封面图统一变量 */
+  :root {
+    --cover-img: url("https://aka.doubaocdn.com/s/XZhNgEfJCO");
+  }
+
+  /* ========== 全局背景层 ========== */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 5%, rgba(255,255,255,0.6), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(90,156,255,0.12), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(168,208,255,0.08), transparent 60%);
+  }
+
+  .bg-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+  }
+
+  .bg-wave-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%237fb3ff' fill-opacity='0.07' d='M0,192L48,186.7C96,181,192,171,288,181.3C384,192,480,224,576,229.3C672,235,768,213,864,197.3C960,181,1056,171,1152,181.3C1248,192,1344,224,1392,240L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    height: 55%;
+    animation: waveMove 25s linear infinite;
+    opacity: 0.6;
+  }
+
+  .bg-wave-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%235a9cff' fill-opacity='0.05' d='M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,234.7C840,245,960,235,1080,218.7C1200,203,1320,181,1380,170.7L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    height: 45%;
+    animation: waveMove 35s linear infinite reverse;
+    opacity: 0.5;
+  }
+
+  @keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ========== 顶部导航 ========== */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #1d1d1f;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .logo:hover { opacity: 0.7; }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #1d1d1f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* ========== 通用板块样式 ========== */
+  .section {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a90ff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    color: #6e6e73;
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  /* ========== 板块一：高级海浪封面 ========== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    height: 67vh;
+    min-height: 500px;
+    max-height: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-ocean {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .ocean-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(168, 208, 255, 0.15) 30%,
+      rgba(127, 179, 255, 0.2) 60%,
+      rgba(90, 156, 255, 0.15) 100%);
+  }
+
+  .ocean-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+  }
+
+  .ocean-wave-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%238ab8ff' fill-opacity='0.12' d='M0,224L60,213.3C120,203,240,181,360,186.7C480,192,600,224,720,234.7C840,245,960,235,1080,218.7C1200,203,1320,181,1380,170.7L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    height: 50%;
+    animation: waveMove 40s linear infinite;
+    filter: blur(2px);
+  }
+
+  .ocean-wave-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%236ba3ff' fill-opacity='0.15' d='M0,256L48,250.7C96,245,192,235,288,229.3C384,224,480,224,576,234.7C672,245,768,267,864,261.3C960,256,1056,224,1152,213.3C1248,203,1344,213,1392,218.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    height: 42%;
+    animation: waveMove 28s linear infinite reverse;
+    filter: blur(1px);
+  }
+
+  .ocean-wave-3 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%234a90ff' fill-opacity='0.18' d='M0,288L80,282.7C160,277,320,267,480,261.3C640,256,800,256,960,261.3C1120,267,1280,277,1360,282.7L1440,288L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 50% 100%;
+    height: 32%;
+    animation: waveMove 18s linear infinite;
+  }
+
+  .ocean-highlight {
+    position: absolute;
+    bottom: 25%;
+    left: -10%;
+    width: 50%;
+    height: 80px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent);
+    filter: blur(20px);
+    animation: highlightDrift 12s ease-in-out infinite alternate;
+  }
+
+  .ocean-highlight-2 {
+    position: absolute;
+    bottom: 15%;
+    right: -5%;
+    width: 40%;
+    height: 60px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.18),
+      transparent);
+    filter: blur(15px);
+    animation: highlightDrift 15s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes highlightDrift {
+    0% { transform: translateX(0) translateY(0); opacity: 0.5; }
+    100% { transform: translateX(40px) translateY(-8px); opacity: 0.9; }
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: sparkleFloat 6s ease-in-out infinite;
+  }
+
+  .sparkle:nth-child(1) { bottom: 35%; left: 20%; animation-delay: 0s; }
+  .sparkle:nth-child(2) { bottom: 28%; left: 45%; animation-delay: 1.5s; width: 3px; height: 3px; }
+  .sparkle:nth-child(3) { bottom: 40%; left: 65%; animation-delay: 3s; width: 5px; height: 5px; }
+  .sparkle:nth-child(4) { bottom: 22%; left: 80%; animation-delay: 2s; }
+  .sparkle:nth-child(5) { bottom: 38%; left: 35%; animation-delay: 4s; width: 3px; height: 3px; }
+
+  @keyframes sparkleFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: heroFadeIn 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #2f74e6;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 980px;
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 5.5vw, 60px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    background: linear-gradient(180deg, #1d1d1f 0%, #3a7bd5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 1.8vw, 19px);
+    color: #515154;
+    margin-bottom: 40px;
+    font-weight: 400;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 13px 30px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #4a90ff, #2f74e6);
+    border: none;
+    border-radius: 980px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(47, 116, 230, 0.3);
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease;
+  }
+  .btn-primary:hover { box-shadow: 0 8px 28px rgba(47, 116, 230, 0.38); }
+  .btn-primary:active { transform: scale(0.94); }
+  .btn-primary.spring { animation: springPress 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .btn-secondary {
+    padding: 13px 30px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1d1d1f;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 980px;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.2s ease;
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.65); }
+  .btn-secondary:active { transform: scale(0.94); }
+  .btn-secondary.spring { animation: springPress 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  @keyframes springPress {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(0.92); }
+    60%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  /* ========== 板块二：核心业务 ========== */
+  .business-wrapper {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    width: 20%;
+    flex-shrink: 0;
+    position: sticky;
+    top: 88px;
+    height: fit-content;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 32px rgba(0, 80, 180, 0.08);
+  }
+
+  .sidebar h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #1d1d1f;
+  }
+
+  .sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebar-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .sidebar-menu li a:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateX(2px);
+    font-weight: 500;
+  }
+
+  .business-content { width: 80%; flex: 1; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 80, 180, 0.08);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 80, 180, 0.14);
+  }
+
+  /* 卡片封面 - 统一使用上传图片 */
+  .card-cover {
+    width: 100%;
+    height: 160px;
+    background-image: var(--cover-img);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 蓝色调叠加层 */
+  .card-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(74, 144, 255, 0.25) 0%,
+      rgba(47, 116, 230, 0.15) 100%);
+    z-index: 1;
+  }
+
+  /* 绿色调叠加层 */
+  .card-cover.cover-2::before {
+    background: linear-gradient(135deg,
+      rgba(79, 196, 154, 0.25) 0%,
+      rgba(45, 168, 122, 0.15) 100%);
+  }
+
+  /* 紫色调叠加层 */
+  .card-cover.cover-3::before {
+    background: linear-gradient(135deg,
+      rgba(168, 133, 255, 0.25) 0%,
+      rgba(139, 92, 224, 0.15) 100%);
+  }
+
+  /* 底部高光 */
+  .card-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.25) 100%);
+    z-index: 2;
+  }
+
+  .card-body { padding: 18px 20px 22px; }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1d1d1f;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: #6e6e73;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .card-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #4a90ff, #2f74e6);
+    border: none;
+    border-radius: 980px;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(47, 116, 230, 0.25);
+  }
+
+  .card-btn:hover { box-shadow: 0 6px 18px rgba(47, 116, 230, 0.32); }
+  .card-btn:active { transform: scale(0.94); }
+  .card-btn.spring { animation: springPress 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  /* ========== 板块三：保险产品 ========== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .product-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 80, 180, 0.08);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 80, 180, 0.14);
+  }
+
+  /* 保险产品封面 - 统一使用上传图片 */
+  .product-cover {
+    width: 100%;
+    height: 140px;
+    background-image: var(--cover-img);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(255, 154, 90, 0.25) 0%,
+      rgba(255, 122, 58, 0.15) 100%);
+    z-index: 1;
+  }
+
+  .product-cover.p2::before {
+    background: linear-gradient(135deg,
+      rgba(90, 212, 176, 0.25) 0%,
+      rgba(45, 168, 122, 0.15) 100%);
+  }
+
+  .product-cover.p3::before {
+    background: linear-gradient(135deg,
+      rgba(255, 141, 184, 0.25) 0%,
+      rgba(255, 100, 150, 0.15) 100%);
+  }
+
+  .product-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.25) 100%);
+    z-index: 2;
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 980px;
+    letter-spacing: 0.5px;
+  }
+
+  .product-body { padding: 18px 20px 22px; }
+
+  .product-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1d1d1f;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    color: #6e6e73;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .product-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #4a90ff;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(74, 144, 255, 0.3);
+    border-radius: 980px;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.2s ease;
+  }
+
+  .product-btn:hover { background: rgba(74, 144, 255, 0.1); }
+  .product-btn:active { transform: scale(0.94); }
+  .product-btn.spring { animation: springPress 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  /* ========== 板块四：关于我们（精简版） ========== */
+  .about-wrapper {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow: 0 8px 32px rgba(0, 80, 180, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .about-left { flex: 1; max-width: 60%; }
+
+  .about-left h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .about-left p {
+    font-size: 15px;
+    color: #424245;
+    line-height: 1.8;
+  }
+
+  .about-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .about-right h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+  }
+
+  .about-right p {
+    font-size: 13.5px;
+    color: #6e6e73;
+    line-height: 2;
+  }
+
+  /* ========== 详情页视图 ========== */
+  .detail-view {
+    display: none;
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 96px 32px 40px;
+    animation: fadeInUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .detail-view.active { display: block; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4a90ff;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 980px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255, 255, 255, 0.75); }
+  .back-btn:active { transform: scale(0.94); }
+  .back-btn.spring { animation: springPress 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .detail-hero {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 20px;
+    padding: 40px 36px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 24px rgba(0, 80, 180, 0.08);
+  }
+
+  .detail-hero h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .detail-hero p {
+    font-size: 15px;
+    color: #6e6e73;
+    line-height: 1.8;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .detail-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 16px rgba(0, 80, 180, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .detail-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 80, 180, 0.1);
+  }
+
+  .detail-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1d1d1f;
+  }
+
+  .detail-card p {
+    font-size: 13.5px;
+    color: #6e6e73;
+    line-height: 1.7;
+  }
+
+  .detail-card .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4a90ff, #2f74e6);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .detail-card.green .icon {
+    background: linear-gradient(135deg, #4fc49a, #2da87a);
+  }
+
+  .detail-card.purple .icon {
+    background: linear-gradient(135deg, #a885ff, #8b5ce0);
+  }
+
+  .detail-card.orange .icon {
+    background: linear-gradient(135deg, #ff9a5a, #ff7a3a);
+  }
+
+  .detail-section {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 16px;
+    padding: 28px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0, 80, 180, 0.06);
+  }
+
+  .detail-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #1d1d1f;
+  }
+
+  .detail-section p {
+    font-size: 14.5px;
+    color: #424245;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  .detail-section ul { list-style: none; padding: 0; }
+
+  .detail-section ul li {
+    font-size: 14px;
+    color: #424245;
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .detail-section ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4a90ff;
+  }
+
+  /* ========== 首页视图容器 ========== */
+  .home-view { display: block; }
+  .home-view.hidden { display: none; }
+
+  /* ========== 底部版权 ========== */
+  .copyright {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 32px 32px;
+    font-size: 12px;
+    color: #86868b;
+    text-align: center;
+  }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 960px) {
+    .business-wrapper { flex-direction: column; }
+    .sidebar { width: 100%; position: static; }
+    .business-content { width: 100%; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-wrapper { flex-direction: column; gap: 24px; }
+    .about-left { max-width: 100%; }
+    .about-right { text-align: left; }
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 0 18px; }
+    .nav-links { gap: 16px; font-size: 13px; }
+    .nav-links li:nth-child(n+4) { display: none; }
+    .section { padding: 60px 18px; }
+    .section-title { font-size: 24px; }
+    .hero { height: 70vh; min-height: 420px; }
+    .hero-title { font-size: 32px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .about-wrapper { padding: 28px 20px; }
+    .detail-view { padding: 88px 18px 30px; }
+    .detail-hero { padding: 28px 22px; }
+    .detail-section { padding: 20px 18px; }
+    .copyright { padding: 20px 18px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 全局背景 -->
+<div class="bg-layer">
+  <div class="bg-glow"></div>
+  <div class="bg-wave bg-wave-1"></div>
+  <div class="bg-wave bg-wave-2"></div>
+</div>
+
+<!-- 顶部导航 -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="goHome()">禹里浪信息咨询</div>
+    <ul class="nav-links">
+      <li><a onclick="goHome()">首页</a></li>
+      <li><a onclick="goHomeAndScroll('business')">核心业务</a></li>
+      <li><a onclick="goHomeAndScroll('insurance')">保险产品</a></li>
+      <li><a onclick="goHomeAndScroll('about')">关于我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ========== 首页视图 ========== -->
+<div class="home-view" id="homeView">
+
+  <!-- 板块一：高级海浪封面 -->
+  <section class="hero" id="hero">
+    <div class="hero-ocean">
+      <div class="ocean-base"></div>
+      <div class="ocean-wave ocean-wave-1"></div>
+      <div class="ocean-wave ocean-wave-2"></div>
+      <div class="ocean-wave ocean-wave-3"></div>
+      <div class="ocean-highlight"></div>
+      <div class="ocean-highlight-2"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">GUIZHOU YULILANG</div>
+      <h1 class="hero-title">贵州禹里浪<br>信息咨询有限公司</h1>
+      <p class="hero-subtitle">专业信息咨询服务 · 助力企业高效决策<br>立足贵州，服务全国</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToSection('business')">了解服务</button>
+        <button class="btn-secondary" onclick="scrollToSection('about')">关于我们</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块二：核心业务 -->
+  <section class="section" id="business">
+    <div class="section-label">CORE BUSINESS</div>
+    <h2 class="section-title">核心业务</h2>
+    <p class="section-subtitle">三大核心业务板块，为企业发展提供全方位咨询支撑</p>
+
+    <div class="business-wrapper">
+      <aside class="sidebar">
+        <h3>快速导航</h3>
+        <ul class="sidebar-menu">
+          <li><a onclick="scrollToSection('business')">核心业务</a></li>
+          <li><a onclick="scrollToSection('insurance')">保险产品</a></li>
+          <li><a onclick="scrollToSection('about')">关于我们</a></li>
+          <li><a onclick="scrollToSection('hero')">返回顶部</a></li>
+        </ul>
+      </aside>
+
+      <div class="business-content">
+        <div class="card-grid">
+          <div class="card" onclick="openDetail('consulting')">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3 class="card-title">企业信息咨询</h3>
+              <p class="card-desc">提供全方位企业信息咨询服务，深度洞察行业趋势，助力企业战略决策与运营优化。</p>
+              <button class="card-btn" onclick="event.stopPropagation(); openDetail('consulting');">进入详情</button>
+            </div>
+          </div>
+
+          <div class="card" onclick="openDetail('products')">
+            <div class="card-cover cover-2"></div>
+            <div class="card-body">
+              <h3 class="card-title">产品与服务</h3>
+              <p class="card-desc">覆盖市场调研、品牌策划、数字化解决方案等多元服务，为企业发展提供全链路支撑。</p>
+              <button class="card-btn" onclick="event.stopPropagation(); openDetail('products');">进入详情</button>
+            </div>
+          </div>
+
+          <div class="card" onclick="openDetail('knowledge')">
+            <div class="card-cover cover-3"></div>
+            <div class="card-body">
+              <h3 class="card-title">咨询与知识库</h3>
+              <p class="card-desc">汇聚行业研究报告与专业知识库，为您的决策提供可靠的数据与方法论支撑。</p>
+              <button class="card-btn" onclick="event.stopPropagation(); openDetail('knowledge');">进入详情</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块三：保险产品 -->
+  <section class="section" id="insurance">
+    <div class="section-label">INSURANCE</div>
+    <h2 class="section-title">保险产品</h2>
+    <p class="section-subtitle">精选保险产品方案，为您和企业提供全方位风险保障</p>
+
+    <div class="product-grid">
+      <div class="product-card" onclick="openDetail('insurance')">
+        <div class="product-cover">
+          <span class="product-tag">热门</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">企业财产保险</h3>
+          <p class="product-desc">涵盖企业财产损失、营业中断等风险保障，为企业经营保驾护航。</p>
+          <button class="product-btn" onclick="event.stopPropagation(); openDetail('insurance');">查看详情 →</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openDetail('insurance')">
+        <div class="product-cover p2">
+          <span class="product-tag">推荐</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">团体意外保险</h3>
+          <p class="product-desc">为企业员工提供团体意外保障，提升员工福利，降低用工风险。</p>
+          <button class="product-btn" onclick="event.stopPropagation(); openDetail('insurance');">查看详情 →</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openDetail('insurance')">
+        <div class="product-cover p3">
+          <span class="product-tag">新品</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">责任保险</h3>
+          <p class="product-desc">公众责任、产品责任、雇主责任等多类责任险，化解企业经营法律风险。</p>
+          <button class="product-btn" onclick="event.stopPropagation(); openDetail('insurance');">查看详情 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块四：关于我们（精简版） -->
+  <section class="section" id="about">
+    <div class="section-label">ABOUT US</div>
+    <h2 class="section-title">关于我们</h2>
+    <p class="section-subtitle">贵州禹里浪信息咨询有限公司</p>
+
+    <div class="about-wrapper">
+      <div class="about-left">
+        <h2>贵州禹里浪信息咨询有限公司</h2>
+        <p>贵州禹里浪信息咨询有限公司是一家专注于信息咨询与商业解决方案的专业服务机构，立足贵州、辐射西南。公司秉承"专业、务实、创新"的理念，为中小企业及成长型企业提供定制化咨询服务，涵盖企业战略、市场调研、品牌策划、数字化转型等领域，助力企业高效决策、持续成长。</p>
+      </div>
+      <div class="about-right">
+        <h4>联系方式</h4>
+        <p>
+          📞 0851-xxxx-xxxx<br>
+          ✉️ contact@yulilang.com<br>
+          📍 贵州省贵阳市
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="copyright">
+    © 2026 贵州禹里浪信息咨询有限公司 版权所有
+  </div>
+</div>
+
+<!-- ========== 详情页：企业信息咨询 ========== -->
+<div class="detail-view" id="detail-consulting">
+  <button class="back-btn" onclick="goHome()">← 返回首页</button>
+
+  <div class="detail-hero">
+    <h1>企业信息咨询</h1>
+    <p>贵州禹里浪信息咨询有限公司是一家专注于企业信息咨询与商业解决方案的专业服务机构，立足贵州、辐射西南，致力于为各行业客户提供高质量、可落地的信息咨询服务，帮助企业洞察市场、优化决策、实现可持续增长。</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-card">
+      <div class="icon">企</div>
+      <h3>公司全称</h3>
+      <p>贵州禹里浪信息咨询有限公司</p>
+    </div>
+    <div class="detail-card green">
+      <div class="icon">地</div>
+      <h3>总部地址</h3>
+      <p>贵州省贵阳市</p>
+    </div>
+    <div class="detail-card purple">
+      <div class="icon">领</div>
+      <h3>核心领域</h3>
+      <p>信息咨询 · 市场调研 · 品牌策划 · 数字化服务</p>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h2>公司简介</h2>
+    <p>贵州禹里浪信息咨询有限公司成立于贵州贵阳，是一家以信息咨询为核心业务的专业服务企业。公司秉承"专业、务实、创新"的服务理念，专注于为中小企业及成长型企业提供定制化的信息咨询解决方案，涵盖企业战略规划、市场调研分析、品牌营销策划、数字化转型咨询等多个领域。</p>
+    <p>公司拥有一支经验丰富的专业咨询团队，成员来自互联网、金融、快消、地产等多个行业，具备深厚的行业积累与项目实战经验。我们坚持以客户需求为导向，以数据驱动为基础，帮助企业在复杂多变的市场环境中把握机遇、应对挑战。</p>
+  </div>
+
+  <div class="detail-section">
+    <h2>核心优势</h2>
+    <ul>
+      <li><strong>本地化深耕</strong>：立足贵州本土市场，深度了解区域经济特点与行业生态，为客户提供精准的本地化咨询服务。</li>
+      <li><strong>数据驱动决策</strong>：建立完善的数据采集与分析体系，以真实数据为基础，为企业决策提供可靠支撑。</li>
+      <li><strong>全链路服务</strong>：从前期调研、方案设计到落地执行，提供一站式咨询服务，确保方案真正落地见效。</li>
+      <li><strong>定制化方案</strong>：拒绝模板化输出，针对每家企业的独特性与发展阶段，量身定制专属解决方案。</li>
+    </ul>
+  </div>
+
+  <div class="detail-section">
+    <h2>服务范围</h2>
+    <ul>
+      <li>企业战略规划与组织管理咨询</li>
+      <li>市场调研、竞品分析与用户研究</li>
+      <li>品牌定位、策划与全渠道推广</li>
+      <li>数字化转型与信息化建设咨询</li>
+      <li>商业计划书编制与投融资对接</li>
+      <li>行业研究报告与政策解读服务</li>
+    </ul>
+  </div>
+
+  <div class="detail-section">
+    <h2>服务客户</h2>
+    <p>自成立以来，禹里浪已服务贵州及周边地区数百家企业客户，涵盖科技、教育、医疗、零售、文旅、农业等多个行业。我们与客户建立长期合作关系，伴随企业共同成长，持续创造价值。</p>
+  </div>
+</div>
+
+<!-- ========== 详情页：产品与服务 ========== -->
+<div class="detail-view" id="detail-products">
+  <button class="back-btn" onclick="goHome()">← 返回首页</button>
+
+  <div class="detail-hero">
+    <h1>产品与服务</h1>
+    <p>我们提供多元化的产品与服务矩阵，覆盖企业发展全周期的咨询需求，助力企业在各个阶段实现高效增长。</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-card">
+      <div class="icon">①</div>
+      <h3>市场调研服务</h3>
+      <p>消费者调研、竞品分析、行业趋势研究、渠道调研等全方位市场洞察服务。</p>
+    </div>
+    <div class="detail-card green">
+      <div class="icon">②</div>
+      <h3>品牌策划推广</h3>
+      <p>品牌定位、VI设计、内容营销、新媒体运营、线下活动策划等全链路品牌服务。</p>
+    </div>
+    <div class="detail-card purple">
+      <div class="icon">③</div>
+      <h3>数字化解决方案</h3>
+      <p>企业数字化转型咨询、信息化系统规划、数据中台建设、数字化营销工具部署。</p>
+    </div>
+    <div class="detail-card">
+      <div class="icon">④</div>
+      <h3>商业咨询服务</h3>
+      <p>商业模式设计、商业计划书撰写、投融资对接、股权架构设计等专业咨询。</p>
+    </div>
+    <div class="detail-card green">
+      <div class="icon">⑤</div>
+      <h3>企业培训服务</h3>
+      <p>管理培训、销售培训、数字化技能培训、团队建设等定制化企业内训服务。</p>
+    </div>
+    <div class="detail-card purple">
+      <div class="icon">⑥</div>
+      <h3>政策咨询服务</h3>
+      <p>产业政策解读、项目申报辅导、政府补贴申请指导、政企对接服务。</p>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h2>服务流程</h2>
+    <ul>
+      <li><strong>需求诊断</strong>：深入了解客户现状与核心诉求，明确咨询目标与范围</li>
+      <li><strong>方案设计</strong>：基于调研数据与行业经验，定制专属解决方案</li>
+      <li><strong>项目执行</strong>：专业团队驻场或远程协作，确保方案高质量落地</li>
+      <li><strong>效果评估</strong>：建立量化指标体系，持续跟踪项目成效</li>
+      <li><strong>持续优化</strong>：根据执行反馈不断迭代优化，保障长期价值</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== 详情页：咨询与知识库 ========== -->
+<div class="detail-view" id="detail-knowledge">
+  <button class="back-btn" onclick="goHome()">← 返回首页</button>
+
+  <div class="detail-hero">
+    <h1>咨询与知识库</h1>
+    <p>汇聚行业研究报告、方法论工具与实践案例，打造专业的知识共享平台，为企业决策者提供持续的智力支持。</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-card">
+      <div class="icon">📊</div>
+      <h3>行业研究报告</h3>
+      <p>定期发布各垂直行业深度研究报告，涵盖市场规模、竞争格局、趋势预判等核心内容。</p>
+    </div>
+    <div class="detail-card green">
+      <div class="icon">📚</div>
+      <h3>方法论库</h3>
+      <p>沉淀咨询行业经典方法论与工具模板，帮助企业内部团队提升分析与决策能力。</p>
+    </div>
+    <div class="detail-card purple">
+      <div class="icon">💡</div>
+      <h3>案例库</h3>
+      <p>精选各行业标杆案例与项目实践，以真实案例启发企业经营思路。</p>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h2>知识服务内容</h2>
+    <ul>
+      <li><strong>年度行业白皮书</strong>：覆盖贵州及西南地区重点产业的年度深度研究</li>
+      <li><strong>专题研究报告</strong>：针对热点话题与新兴赛道的快速专题分析</li>
+      <li><strong>政策解读速递</strong>：最新产业政策、经济政策的专业解读与影响分析</li>
+      <li><strong>数据仪表盘</strong>：关键行业指标实时监测与可视化呈现</li>
+      <li><strong>线上沙龙</strong>：定期举办行业主题分享会，连接专家与企业</li>
+      <li><strong>定制研究</strong>：根据企业特定需求开展专项研究项目</li>
+    </ul>
+  </div>
+
+  <div class="detail-section">
+    <h2>如何获取</h2>
+    <p>您可以通过以下方式获取我们的知识服务：关注官方公众号获取免费精选内容；注册会员解锁完整报告库；定制研究服务请直接联系我们的咨询顾问，我们将根据您的需求提供专属方案。</p>
+  </div>
+</div>
+
+<!-- ========== 详情页：保险产品 ========== -->
+<div class="detail-view" id="detail-insurance">
+  <button class="back-btn" onclick="goHome()">← 返回首页</button>
+
+  <div class="detail-hero">
+    <h1>保险产品</h1>
+    <p>禹里浪联合多家优质保险公司，为企业及个人提供多元化保险产品方案，覆盖财产、人身、责任等多类风险保障需求。</p>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-card orange">
+      <div class="icon">🏢</div>
+      <h3>企业财产保险</h3>
+      <p>保障企业固定资产、存货等财产损失，含营业中断险，确保企业经营稳定。</p>
+    </div>
+    <div class="detail-card green">
+      <div class="icon">👥</div>
+      <h3>团体意外保险</h3>
+      <p>为企业员工提供意外伤害、医疗等保障，提升员工福利，转嫁用工风险。</p>
+    </div>
+    <div class="detail-card purple">
+      <div class="icon">⚖️</div>
+      <h3>责任保险</h3>
+      <p>公众责任、产品责任、雇主责任、职业责任等，化解企业经营法律风险。</p>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h2>产品特色</h2>
+    <ul>
+      <li><strong>定制方案</strong>：根据企业行业特性与规模，量身定制保险组合方案</li>
+      <li><strong>多家比价</strong>：合作多家优质保险公司，为客户优选性价比最高的产品</li>
+      <li><strong>全程代办</strong>：投保、保全、理赔全流程代办，省心省力</li>
+      <li><strong>风险顾问</strong>：专业风险评估与防灾减损建议，从源头降低风险</li>
+    </ul>
+  </div>
+
+  <div class="detail-section">
+    <h2>服务流程</h2>
+    <ul>
+      <li>需求沟通：了解企业基本情况与保障需求</li>
+      <li>风险评估：专业团队上门或远程评估风险状况</li>
+      <li>方案设计：定制保险方案并提供多家报价对比</li>
+      <li>投保办理：协助完成投保手续与资料提交</li>
+      <li>售后跟进：保单维护、理赔协助、年度复盘</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // 打开详情页
+  function openDetail(name) {
+    document.getElementById('homeView').classList.add('hidden');
+    document.querySelectorAll('.detail-view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('detail-' + name);
+    if (target) {
+      target.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 返回首页
+  function goHome() {
+    document.querySelectorAll('.detail-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('homeView').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 返回首页并滚动到指定板块
+  function goHomeAndScroll(id) {
+    goHome();
+    setTimeout(() => {
+      scrollToSection(id);
+    }, 100);
+  }
+
+  // 平滑滚动到指定板块
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 64;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  // 按钮弹簧阻尼回弹效果
+  document.querySelectorAll('.card-btn, .product-btn, .btn-primary, .btn-secondary, .back-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      this.classList.remove('spring');
+      void this.offsetWidth;
+      this.classList.add('spring');
+    });
+  });
+</script>
+
+</body>
+</html>
